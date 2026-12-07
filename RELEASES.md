@@ -80,4 +80,4 @@ Signing/attestation keys or credentials are never copied into this repository. P
 
 ## First artifact projection: 0.1.0-alpha.2
 
-The checked-in records under `release/v0.1.0-alpha.2/` document the historical projection. `scripts/verify-public-release-assets.sh` checks the existing published payload; the former promotion helper is retired. No new public executable upload is part of this contract.
+The checked-in records under `release/v0.1.0-alpha.2/` document the historical projection. `scripts/verify-public-release-assets.sh` checks the existing published payload; the former promotion helper is removed from the current source tree. No new public executable upload is part of this contract. Historical refs retain the old helper; do not invoke it. This change does not revoke authenticated publication authority. Verify live tag/release identities and repository permissions separately before treating operational publication as disabled.
