@@ -1,6 +1,6 @@
 # Testule Community
 
-Public specification and distribution surface for Testule.
+Public specification and contract surface for Testule.
 
 Testule provides portable testability contracts, normalized evidence, gap analysis, and bounded testing capabilities while delegating execution to ecosystem-native tools.
 
@@ -16,8 +16,7 @@ Public surface:
 - adapter-facing documentation intended as public contract;
 - operator documentation and man pages;
 - compatibility and release policy;
-- immutable release artifacts, checksums, provenance, and SBOMs when releases are published;
-- a binary-consumption Nix flake once the first immutable release exists.
+- historical release metadata, checksums, provenance, and public contract snapshots.
 
 Not published here:
 
@@ -29,7 +28,7 @@ Not published here:
 
 ## Source and release authority
 
-The canonical implementation is maintained separately. Public releases are projected into this repository as immutable, attributable artifacts. A release is authoritative only when its version, artifact digests, provenance, and published contract material agree.
+The canonical implementation is maintained separately. New executable binary releases are no longer published here. Historical release metadata remains attributable to its original source revision. A release is authoritative only when its version, artifact digests, provenance, and published contract material agree.
 
 The public contract is independently usable: consumers and third-party implementations should depend on documented Testule schemas/semantics rather than implementation internals.
 
@@ -37,7 +36,7 @@ The public contract is independently usable: consumers and third-party implement
 
 Testule is incubating. The current public interface is `v1alpha1`; incompatible contract changes remain possible and must cross an explicit version boundary when required.
 
-Canonical Testule `0.1.0-alpha.2` is release-proven and its public artifact projection is prepared. The public binary Nix package remains a separate qualification step after the immutable community release assets are live.
+The community Testule `0.1.0-alpha.2` prerelease is published as a historical artifact. No new public binary package is planned.
 
 ## Security boundary
 

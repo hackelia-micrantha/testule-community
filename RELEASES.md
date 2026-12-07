@@ -1,6 +1,6 @@
 # Release projection
 
-Testule releases originate from the private canonical implementation repository and are projected here as immutable public distribution artifacts.
+This repository retains historical release verification records and public specification snapshots. New executable binary releases are no longer published here. Existing tags and historical artifacts are not changed by this policy.
 
 ## Release identity
 
@@ -18,16 +18,16 @@ One authoritative version/revision must bind all public release material:
 
 A projection is rejected when these disagree.
 
-## Required public release contents
+## Historical public release contents
 
-For each supported platform, publish the runtime archive containing at minimum:
+The historical runtime archive contains at minimum:
 
 ```text
 bin/testule
 share/man/man1/testule.1
 ```
 
-The release also publishes:
+The historical release also publishes:
 
 - SHA-256 checksum manifest;
 - provenance/attestation binding the artifact to the canonical source revision and build workflow;
@@ -47,10 +47,9 @@ Release validation occurs against the constructed artifact, not only the source 
 - development-only tests and fixtures not needed at runtime;
 - host-specific configuration or private paths.
 
-## Promotion verification
+## Historical artifact verification
 
-Before any canonical payload is promoted into this public repository, verify the
-already-built release bundle locally:
+To verify an already-built historical release bundle locally:
 
 ```sh
 python3 scripts/verify-canonical-release.py \
@@ -70,21 +69,7 @@ runtime and public-contract copies of `testule(1)` to be byte-identical.
 The first successful canonical payload is `0.1.0-alpha.2`, built from canonical
 commit `879e6f7a0a74ece2c12fcc4a7b16d05387b832ea`. Its runtime SHA-256 is
 `a5cabc19d233e84fbd880cdcdbcdc682f51141c31e39f0677ac1a144cdf02cec`.
-Public artifact publication and binary-package qualification are separate:
-first publish these exact bytes on the community release surface, then qualify
-the fixed-hash package against that public URL.
-
-## Nix consumption
-
-The public Nix flake is added with the first projected immutable binary release. It must consume public release artifacts and verify their hashes; it must not build from or fetch the private canonical source repository.
-
-Expected consumer shape:
-
-```nix
-inputs.testule.url = "github:hackelia-micrantha/testule-community/<immutable-tag-or-rev>";
-```
-
-Consumers commit `flake.lock` and use the exported package/app surface. Cache-miss installation must remain possible without private credentials.
+The historical community release is retained; the proposed public binary flake is no longer a delivery objective.
 
 ## Security
 
@@ -95,11 +80,4 @@ Signing/attestation keys or credentials are never copied into this repository. P
 
 ## First artifact projection: 0.1.0-alpha.2
 
-The checked-in records under `release/v0.1.0-alpha.2/` are copied byte-for-byte
-from the verified canonical payload. `scripts/promote-public-release.sh` is the
-only reviewed publication helper for this projection; it keeps the GitHub
-release draft until the exact five uploaded digests are verified.
-
-After publication, `scripts/verify-public-release-assets.sh` proves that the
-same payload is retrievable without canonical-private credentials. The
-binary-oriented Nix package is qualified separately in #4.
+The checked-in records under `release/v0.1.0-alpha.2/` document the historical projection. `scripts/verify-public-release-assets.sh` checks the existing published payload; the former promotion helper is retired. No new public executable upload is part of this contract.
