@@ -16,24 +16,8 @@ canonical workflow artifact and verified against `SHA256SUMS`, provenance,
 archive structure, ELF runtime identity, man-page version identity, and the
 projected contract manifest.
 
-This commit is the public **artifact-distribution identity**. The binary Nix
-package is qualified separately after these exact files are available from the
-public release URL.
+The original projection commit is the historical artifact-distribution identity. The existing tag and release remain unchanged.
 
-## Promotion
+## Historical verification
 
-Run:
-
-```sh
-scripts/promote-public-release.sh \
-  /path/to/testule-release-v0.1.0-alpha.2 \
-  <this-merged-main-commit>
-```
-
-The helper creates/verifies the exact lightweight `v0.1.0-alpha.2` tag,
-uploads exactly five assets to a draft prerelease, checks all GitHub-reported
-SHA-256 digests while the release is still draft, and only then publishes it.
-
-After publication run `scripts/verify-public-release-assets.sh` from this
-commit. Package/cache-miss Nix qualification remains a separate downstream
-gate in #4.
+The former promotion helper was retired. Use `scripts/verify-public-release-assets.sh` to check the existing published payload from the historical projection. No new public binary package or promotion is planned.
